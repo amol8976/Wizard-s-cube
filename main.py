@@ -8,7 +8,6 @@ hands = mp_hands.Hands()
 mp_draw = mp.solutions.drawing_utils
 
 
-
 def rotate(points, ax, ay):
     rx = np.array([
         [1, 0, 0],
@@ -75,7 +74,7 @@ first_detection = True
 prev_raw_x, prev_raw_y = 0, 0
 vel_x, vel_y = 0, 0
 current_hand_id = None
-cube_x, cube_y = 400, 300   # start center
+cube_x, cube_y = 400, 300  
 cube_vx, cube_vy = 0, 0
 
 while True:
@@ -131,7 +130,6 @@ while True:
             cube_x += (cx_draw - cube_x) * 0.15
             cube_y += (cy_draw - cube_y) * 0.15
 
-# --- UPDATE POSITION ---
         cube_x += cube_vx
         cube_y += cube_vy
         cube_vx *= 0.85
