@@ -1,12 +1,11 @@
 import cv2
 import mediapipe as mp
 import numpy as np
-cap = cv2.VideoCapture(0)
 
+cap = cv2.VideoCapture(0)
 mp_hands = mp.solutions.hands
 hands = mp_hands.Hands()
 mp_draw = mp.solutions.drawing_utils
-
 
 def rotate(points, ax, ay):
     rx = np.array([
@@ -22,7 +21,6 @@ def rotate(points, ax, ay):
     ])
 
     return np.dot(points, rx).dot(ry)
-
 
 def draw_cube(frame, cx, cy, size, ax, ay):
     points = np.array([
@@ -60,9 +58,6 @@ def draw_cube(frame, cx, cy, size, ax, ay):
     for e in edges:
         cv2.line(frame, projected[e[0]], projected[e[1]], (255,255,255), 2)
     
-    
-
-
 prev_x, prev_y = 0.0, 0.0
 smooth_pos = 0.15
 smooth_angle = 0.1
@@ -174,7 +169,7 @@ while True:
         draw_cube(frame, int(cube_x), int(cube_y), size, angle_x, angle_y)        
         cv2.circle(frame, (cx_draw, cy_draw), 10, (0, 255, 0), -1)
 
-    cv2.imshow("Wizard's Cube - Hand Tracking", frame)
+    cv2.imshow("Wizard's Cube ", frame)
 
     if cv2.waitKey(1) & 0xFF == 27:
         break
